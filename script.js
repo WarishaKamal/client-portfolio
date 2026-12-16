@@ -29,11 +29,21 @@ $(function () {
   type();
 
   // Navbar background and footer year
+  var backToTop = $("#backToTop");
   $(window)
     .on("scroll", function () {
-      $("#nav").toggleClass("scrolled", $(this).scrollTop() > 40);
+      var isScrolled = $(this).scrollTop() > 40;
+      $("#nav").toggleClass("scrolled", isScrolled);
+      var showBackToTop = $(this).scrollTop() > 400;
+      backToTop
+        .toggleClass("is-visible", showBackToTop)
+        .attr("aria-hidden", String(!showBackToTop))
+        .attr("tabindex", showBackToTop ? "0" : "-1");
     })
     .trigger("scroll");
+  backToTop.on("click", function () {
+    window.scrollTo(0, 0);
+  });
   $("#year").text(new Date().getFullYear());
   $("#menu .nav-link").on("click", function () {
     $("#menu").collapse("hide");
