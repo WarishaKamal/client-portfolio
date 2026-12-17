@@ -18,9 +18,15 @@
   --text: #14243a;
   --muted: #52657e;
 }
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 5rem;
+  overflow-x: clip;
 }
 body {
   background: var(--bg);
@@ -158,15 +164,20 @@ a {
   padding: 6px;
   border-radius: 50%;
   background: conic-gradient(
-    from 0deg,
+    from var(--ring-angle),
     var(--blue),
     var(--bg),
     var(--blue2),
     var(--bg),
     var(--blue)
   );
-  animation: spin 8s linear infinite;
+  animation: ring-spin 8s linear infinite;
   box-shadow: 0 0 60px rgba(47, 123, 255, 0.35);
+}
+@keyframes ring-spin {
+  to {
+    --ring-angle: 360deg;
+  }
 }
 .photo {
   display: block;
@@ -176,17 +187,6 @@ a {
   object-position: 50% 25%;
   border-radius: 50%;
   border: 6px solid var(--bg);
-  animation: spin-back 8s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes spin-back {
-  to {
-    transform: rotate(-360deg);
-  }
 }
 .section {
   padding: 90px 0;
@@ -229,7 +229,7 @@ a {
 }
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 1.25rem;
 }
 .education-card {
@@ -275,10 +275,21 @@ a {
   margin: 0;
   font-size: 1.3rem;
 }
-@media (max-width: 767px) {
-  .education-grid {
-    grid-template-columns: 1fr;
+.education-institute {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .photo {
+    width: min(240px, 60vw);
   }
+}
+@media (min-width: 992px) and (max-width: 1023px) {
+  .education-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
   .education-card {
     min-height: 140px;
   }
@@ -542,6 +553,9 @@ footer {
   .hero .d-flex {
     justify-content: center;
   }
+  .education-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .navbar-collapse {
     background: var(--bg2);
     padding: 1rem;
@@ -560,7 +574,10 @@ footer {
     padding: 105px 0 60px;
   }
   .photo {
-    width: min(260px, 68vw);
+    width: min(200px, 60vw);
+  }
+  .education-grid {
+    grid-template-columns: 1fr;
   }
   .project {
     padding: 1.2rem;
